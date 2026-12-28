@@ -1,29 +1,34 @@
+# Darek Szyca's CV
 
-## Available Scripts
+The source of [home.szycad.com.pl](https://home.szycad.com.pl/): a one-page CV built with
+[Astro](https://astro.build), served by nginx from a Kubernetes pod on a Raspberry Pi.
 
-In the project directory, you can run:
+## Change the content
 
-### `npm start`
+All text lives in `src/data/cv.yaml`. The page, the PDF and the search metadata are built from it.
 
-Runs the app in the development mode.<br />
+1. Edit `src/data/cv.yaml`.
+2. Run `npm run pdf` to refresh `public/darek-szyca-cv.pdf`.
+3. Run `npm test`.
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+To show a portrait next to the headline, save it as `src/assets/portrait.jpg`
+(`.png` and `.webp` also work).
 
-### `npm test`
+## Run it
 
-Launches the test runner in the interactive watch mode.<br />
+Needs Node 22.23.4 or newer.
 
+```sh
+npm install
+npx playwright install chromium   # once, for the tests and the PDF
+npm run dev                       # http://localhost:4321
+npm test
+```
 
-### `npm run build`
+## Run the container
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```sh
+docker compose up --build         # http://localhost:8000
+```
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
-
-
-### `npm run build` 
-
-
+The container listens on port 8000 and answers health checks on `/health`.

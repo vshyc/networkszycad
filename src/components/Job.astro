@@ -1,0 +1,95 @@
+---
+const { job, last = false } = Astro.props;
+---
+
+<article class:list={['job', job.wire, { last }]}>
+  <p class="when">{job.period}</p>
+  <div class="wire" aria-hidden="true"></div>
+  <div class="what">
+    <h3>{job.company}</h3>
+    {job.summary && <p class="text">{job.summary}</p>}
+    {job.extra && <p class="text">{job.extra}</p>}
+    {job.roles?.map((role) => (
+      <div class="role">
+        <h4>{role.title}</h4>
+        {role.period && <p class="period">{role.period}</p>}
+        <ul>{role.points.map((point) => (
+          <li>{point.split('**').map((part, i) => (i % 2 ? <strong>{part}</strong> : part))}</li>
+        ))}</ul>
+      </div>
+    ))}
+    {job.steps && (
+      <ul class="steps">
+        {job.steps.map((step) => (
+          <li><strong>{step.title}</strong> <span>{step.period}</span></li>
+        ))}
+      </ul>
+    )}
+  </div>
+</article>
+
+<style>
+  .job {
+    --wire: var(--blue);
+    display: grid;
+    grid-template-columns: 216px 28px minmax(0, 1fr);
+    column-gap: 28px;
+  }
+  .electrical { --wire: var(--brown); }
+  .teaching { --wire: var(--green); }
+  .when, .period, .steps span { color: var(--muted); font-size: 17px; }
+  .when { line-height: 32px; }
+  .wire { position: relative; }
+  .wire::before {
+    content: '';
+    position: absolute;
+    inset: 16px auto -16px 6px;
+    width: 8px;
+    background: var(--wire);
+  }
+  .last .wire::before { bottom: 0; border-radius: 0 0 4px 4px; }
+  .teaching .wire::before {
+    background: repeating-linear-gradient(180deg, var(--green) 0 14px, var(--yellow) 14px 28px);
+  }
+  .wire::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border: 4px solid var(--wire);
+    border-radius: 50%;
+    background: var(--paper);
+  }
+  .what { padding-bottom: 52px; }
+  .last .what { padding-bottom: 0; }
+  h3 { font-size: 24px; line-height: 32px; }
+  h4 { font-size: 19px; }
+  .text { margin-top: 8px; max-width: 720px; }
+  .role { margin-top: 12px; }
+  .role + .role { margin-top: 28px; }
+  ul { margin: 12px 0 0; padding-left: 20px; max-width: 720px; display: grid; gap: 6px; }
+  .steps { padding: 0; list-style: none; gap: 8px; }
+  .steps li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 24px; }
+
+  @media screen and (max-width: 860px) {
+    .job { grid-template-columns: 20px minmax(0, 1fr); column-gap: 18px; }
+    .when { grid-area: 1 / 2; }
+    .wire { grid-area: 1 / 1 / span 2; }
+    .what { grid-area: 2 / 2; }
+  }
+  @media print {
+    .job + .job { break-inside: avoid; }
+    .job { grid-template-columns: 118pt 20px minmax(0, 1fr); column-gap: 10pt; }
+    .what { padding-bottom: 14pt; }
+    h3 { font-size: 13pt; line-height: 1.3; }
+    h4 { font-size: 11pt; }
+    .when, .period, .steps span { font-size: 10.5pt; }
+    .when { line-height: 1.6; }
+    .role { margin-top: 5pt; break-inside: avoid; }
+    .role + .role { margin-top: 10pt; }
+    ul { margin-top: 4pt; gap: 1pt; max-width: none; }
+    .text { margin-top: 3pt; max-width: none; }
+  }
+</style>

@@ -1,0 +1,110 @@
+# The single source for the page, the PDF and the search metadata.
+# After a change, run "npm run pdf" to refresh the PDF.
+name: Darek Szyca
+fullName: Dariusz Szyca
+role: Lead Test Automation Engineer and Team Lead
+location: Gdańsk
+employer: EPAM Systems
+headline: I started as an electrician. Now I build test automation that teams trust.
+intro: >-
+  I'm a Lead Test Automation Engineer and Team Lead at EPAM Systems in Gdańsk.
+  I lead a team with five developers and own its quality.
+description: >-
+  Darek Szyca, Lead Test Automation Engineer and Team Lead at EPAM Systems in
+  Gdańsk. Test architecture, Java, Playwright, CI/CD, mentoring and training.
+
+contact:
+  email: vshycsa@gmail.com
+  linkedin: https://www.linkedin.com/in/darek-szyca-903b21138/
+  github: https://github.com/vshyc
+  invitation: Let's talk about test automation, QA leadership or moving into IT
+
+# wire: testing (blue), electrical (brown) or teaching (green and yellow)
+experience:
+  - company: EPAM Systems
+    period: March 2023 to today
+    wire: testing
+    roles:
+      - title: Lead Software Test Automation Engineer, Resource Manager, Team Lead
+        period: December 2024 to today
+        points:
+          - "**Cut test execution time by 20%** and **improved test coverage by 25%**"
+          - Lead a team with five developers, as both Team Lead and its only QA engineer
+          - Design test automation frameworks and set the quality strategy
+          - Work closely with stakeholders
+          - "Support people's careers: hiring, onboarding, feedback and development plans"
+      - title: Senior Software Test Automation Engineer, Resource Manager, Team Lead
+        period: March 2023 to December 2024
+        points:
+          - Defined the test strategy for a large client website
+          - Built test frameworks in Java and JavaScript for web, mobile and API testing
+          - Created a client that reports automated results to ReqTest
+          - Mentored new employees and interviewed candidates
+  - company: Amazon Development Center
+    period: June 2022 to February 2023
+    wire: testing
+    roles:
+      - title: Quality Assurance Engineer
+        points:
+          - Defined the test strategy for an internal Alexa project
+          - Developed test frameworks with Java, JUnit, Cucumber and REST Assured
+          - Tested text-to-speech applications
+  - company: EPAM Systems
+    period: March 2019 to June 2022
+    wire: testing
+    summary: Joined as a Junior and became a Senior in just over two years.
+    steps:
+      - { title: "Senior Engineer, Resource Manager", period: February to June 2022 }
+      - { title: Senior Test Automation Engineer, period: June 2021 to February 2022 }
+      - { title: Test Automation Engineer, period: August 2019 to June 2021 }
+      - { title: Junior Test Automation Engineer, period: March to August 2019 }
+  - company: Before IT
+    period: 2015 to 2019
+    wire: electrical
+    summary: >-
+      Electrician at HTC-SYSTEM from February 2018 to March 2019, and installer
+      at Tpteltech from 2015 to 2016. I took a software testing course and earned
+      my ISTQB certificate in 2018, while still working as an electrician.
+
+teaching:
+  - company: Java trainer, Software Development Academy
+    period: August 2020 to today
+    wire: teaching
+    summary: >-
+      I guide career-changers into their first tech jobs. I teach Java, test
+      automation with Selenium and Cucumber, TDD, BDD and design patterns.
+    extra: At EPAM I have also lectured in the QA Academy for new test automation engineers.
+
+skills:
+  - group: Test automation
+    items: [Selenium, Playwright, REST Assured, JUnit, Cucumber, CodeceptJS, Puppeteer, Allure, BrowserStack, Postman]
+  - group: Languages
+    items: [Java, JavaScript, HTML, CSS]
+  - group: CI/CD and cloud
+    items: [Jenkins, Maven, Git, Docker, Kubernetes, AWS]
+  - group: AI
+    items: [Claude Code, Model Context Protocol, Gemini, Agent Development Kit]
+  - group: Leadership
+    items: [Team leadership, quality strategy, mentoring, hiring and onboarding, technical training]
+
+certificates:
+  - { name: "Claude Certified Associate, Foundations", detail: "Anthropic, November 2026" }
+  - { name: "Certified Partner Specialist, Gemini Enterprise Agent Development", detail: "Google, November 2026" }
+  - { name: Azure AI Fundamentals, detail: "Microsoft, September 2026" }
+  - { name: "ISTQB Certified Tester, Foundation Level", detail: August 2018 }
+
+# Dots on the career diagram at the top of the page. "at" is year + month / 12.
+diagram:
+  start: 2015
+  end: 2027
+  electrical:
+    - { label: Installer, at: 2015.1, until: 2016.92, year: 2015 }
+    - { label: Electrician, at: 2018.08, year: 2018 }
+  testing:
+    - { label: Junior tester, at: 2019.17, date: March 2019, year: 2019 }
+    - { label: Senior, at: 2021.42, date: June 2021, year: 2021 }
+    - { label: Amazon, at: 2022.42, date: June 2022, year: 2022, below: true }
+    - { label: Team Lead, at: 2023.17, date: March 2023, year: 2023 }
+    - { label: Lead engineer, at: 2024.92, date: December 2024, year: 2024 }
+  teaching:
+    - { label: Java trainer, at: 2020.58, year: 2020 }

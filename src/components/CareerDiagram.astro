@@ -1,0 +1,102 @@
+---
+// The career path, drawn as a wiring diagram from the dates in cv.yaml.
+const { diagram } = Astro.props;
+const { start, electrical, testing, teaching } = diagram;
+
+const now = new Date();
+const today = now.getFullYear() + now.getMonth() / 12;
+const [firstTrade] = electrical;
+const lastTrade = electrical.at(-1);
+const [firstTest] = testing;
+const [firstLesson] = teaching;
+
+// Wide version: time runs left to right.
+const W = 1120;
+const x = (year) => Math.round(((year - start) / (today - start)) * W);
+const end = W - 4;
+const axis = [];
+for (let year = start; year < today - 1; year += 3) axis.push(year);
+
+// Narrow version: time runs top to bottom.
+const y = (year) => Math.round(12 + (year - start) * 47);
+const bottom = y(today);
+
+const all = [...electrical, ...testing, ...teaching].sort((a, b) => a.at - b.at);
+const label = `Career path from ${start} to today: ${all.map((s) => `${s.label} ${s.year}`).join(', ')}.`;
+---
+
+<svg class="diagram wide" role="img" aria-label={label} viewBox={`0 0 ${W} 250`}>
+  <path d={`M0 214H${W}`} stroke="var(--line)" />
+  <g class="date">
+    {axis.map((year) => <text x={x(year)} y="238">{year}</text>)}
+    <text x={W} y="238" text-anchor="end">Today</text>
+  </g>
+  <g class="wires">
+    <path d={`M${x(firstTrade.at)} 170H${x(firstTrade.until)}`} stroke="var(--brown)" stroke-linecap="round" />
+    <path class="gap" d={`M${x(firstTrade.until)} 170H${x(lastTrade.at)}`} stroke="var(--brown)" />
+    <path d={`M${x(lastTrade.at)} 170H${x(firstTest.at) - 37}L${x(firstTest.at)} 86`} stroke="var(--brown)" stroke-linecap="round" />
+    <path d={`M${x(firstTest.at)} 86H${end}`} stroke="var(--blue)" />
+    <path d={`M${x(firstLesson.at) - 35} 90L${x(firstLesson.at)} 170H${end}`} stroke="var(--green)" />
+    <path d={`M${x(firstLesson.at)} 170H${end}`} stroke="var(--yellow)" stroke-dasharray="14 14" />
+  </g>
+  {electrical.map((s) => (
+    <g>
+      <circle cx={x(s.at)} cy="170" r="8" stroke="var(--brown)" />
+      <text class="name" x={s === lastTrade ? x(s.at) - 26 : 0} y="146">{s.label}</text>
+    </g>
+  ))}
+  {testing.map((s) => (
+    <g>
+      <circle cx={x(s.at)} cy="86" r="9" stroke="var(--blue)" />
+      <text class="name" x={x(s.at) - 8} y={s.below ? 122 : 38}>{s.label}</text>
+      <text class="date" x={x(s.at) - 8} y={s.below ? 142 : 60}>{s.date}</text>
+    </g>
+  ))}
+  {teaching.map((s) => (
+    <g>
+      <circle cx={x(s.at)} cy="170" r="8" stroke="var(--green)" />
+      <text class="name" x={x(s.at) + 27} y="146">{s.label}</text>
+    </g>
+  ))}
+</svg>
+
+<svg class="diagram narrow" role="img" aria-label={label} viewBox={`0 0 342 ${bottom + 8}`}>
+  <g class="wires">
+    <path d={`M12 ${y(firstTrade.at)}V${y(firstTrade.until)}`} stroke="var(--brown)" stroke-linecap="round" />
+    <path class="gap" d={`M12 ${y(firstTrade.until)}V${y(lastTrade.at)}`} stroke="var(--brown)" />
+    <path d={`M12 ${y(lastTrade.at)}V${y(firstTest.at) - 28}L48 ${y(firstTest.at)}`} stroke="var(--brown)" stroke-linecap="round" />
+    <path d={`M48 ${y(firstTest.at)}V${bottom}`} stroke="var(--blue)" />
+    <path d={`M50 ${y(firstLesson.at) - 24}L84 ${y(firstLesson.at)}V${bottom}`} stroke="var(--green)" />
+    <path d={`M84 ${y(firstLesson.at)}V${bottom}`} stroke="var(--yellow)" stroke-dasharray="12 12" />
+  </g>
+  {[
+    [electrical, 12, 'var(--brown)'],
+    [testing, 48, 'var(--blue)'],
+    [teaching, 84, 'var(--green)'],
+  ].map(([stops, cx, color]) =>
+    stops.map((s) => (
+      <g>
+        <circle cx={cx} cy={y(s.at)} r="8" stroke={color} />
+        <text class="name" x="112" y={y(s.at) + 6}>{s.label}</text>
+        <text class="date" x="342" y={y(s.at) + 6} text-anchor="end">{s.year}</text>
+      </g>
+    ))
+  )}
+  <text class="date" x="112" y={bottom}>Today</text>
+</svg>
+
+<style>
+  .diagram { display: block; width: 100%; height: auto; }
+  .narrow { display: none; max-width: 420px; }
+  .wires { fill: none; stroke-width: 8; stroke-linejoin: round; }
+  .wires .gap { stroke-width: 2; stroke-dasharray: 3 7; }
+  circle { fill: var(--paper); stroke-width: 4; }
+  .name { font-size: 19px; font-weight: 600; fill: var(--ink); }
+  .date { font-size: 15px; fill: var(--muted); }
+  .narrow .name { font-size: 18px; }
+  .narrow .date { font-size: 16px; }
+  @media screen and (max-width: 860px) {
+    .wide { display: none; }
+    .narrow { display: block; }
+  }
+</style>

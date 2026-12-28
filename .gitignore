@@ -1,24 +1,18 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Dependencies
+node_modules/
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
+# Build output
+dist/
+build/
+.astro/
 
-# testing
-/coverage
+# Tests
+test-results/
+playwright-report/
 
-# production
-/build
-
-# misc
+# Local settings
 .DS_Store
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+.env.*
+!.env.example
+*.log

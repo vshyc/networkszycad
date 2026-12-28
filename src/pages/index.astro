@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CareerDiagram from '../components/CareerDiagram.astro';
+import Job from '../components/Job.astro';
+import { cv } from '../data/cv.js';
+
+const { contact } = cv;
+
+// Add src/assets/portrait.jpg (or .png, .webp) and it appears next to the headline.
+const portrait = Object.values(
+  import.meta.glob('../assets/portrait.{jpg,jpeg,png,webp}', { eager: true })
+)[0]?.default;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: cv.name,
+  alternateName: cv.fullName,
+  jobTitle: cv.role,
+  url: Astro.site.href,
+  email: contact.email,
+  sameAs: [contact.linkedin, contact.github],
+  worksFor: { '@type': 'Organization', name: cv.employer },
+  knowsAbout: cv.skills.flatMap((s) => s.items),
+};
+---
+
+<Base title={`${cv.name}, ${cv.role}`} description={cv.description} structuredData={structuredData}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page top">
+    <a class="brand" href="/">{cv.name}</a>
+    <nav aria-label="Main">
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="print-only print-name">{cv.name}, {cv.role}</p>
+        <p class="print-only">
+          {contact.email} | {contact.linkedin.replace(/https:\/\/(www\.)?|\/$/g, '')} | {Astro.site.host}
+        </p>
+        <h1>{cv.headline}</h1>
+        <p class="intro">{cv.intro}</p>
+        <div class="actions">
+          <a class="button primary" href="/darek-szyca-cv.pdf" download>Download CV as PDF</a>
+          <a class="button" href={`mailto:${contact.email}`}>Email me</a>
+        </div>
+      </div>
+      {portrait && (
+        <Image class="portrait" src={portrait} alt={`Portrait of ${cv.name}`} width={560} height={700} fit="cover" loading="eager" />
+      )}
+    </section>
+
+    <section class="career" aria-label="Career path">
+      <CareerDiagram diagram={cv.diagram} />
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      {cv.experience.map((job, i) => <Job job={job} last={i === cv.experience.length - 1} />)}
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching</h2>
+      {cv.teaching.map((job, i) => <Job job={job} last={i === cv.teaching.length - 1} />)}
+    </section>
+
+    <section id="skills" class="split">
+      <h2>Skills</h2>
+      <dl>
+        {cv.skills.map(({ group, items }) => (
+          <div>
+            <dt>{group}</dt>
+            <dd>{items.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section id="certificates" class="split">
+      <h2>Certificates</h2>
+      <div>
+        <ul class="certificates">
+          {cv.certificates.map(({ name, detail }) => (
+            <li>
+              <strong>{name}</strong>
+              <span>{detail}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="more">
+          <a href={`${contact.linkedin}details/certifications/`}>See all certificates on LinkedIn</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="off-the-clock" class="split">
+      <h2>Off the clock</h2>
+      <div class="prose">
+        <p>
+          This website runs in a Kubernetes pod on a Raspberry Pi.{' '}
+          <a href={`${contact.github}/networkszycad`}>See the code on GitHub</a>.
+        </p>
+        <p>I also run races from 3 km to the half marathon, and enjoy orienteering.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="page">
+      <h2>{contact.invitation}</h2>
+      <p class="links">
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <a href={contact.linkedin}>LinkedIn</a>
+        <a href={contact.github}>GitHub</a>
+      </p>
+    </div>
+  </footer>
+</Base>
