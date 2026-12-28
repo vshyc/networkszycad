@@ -5,7 +5,7 @@ import '@fontsource/barlow-semi-condensed/600.css';
 import '../styles/global.css';
 
 const { title, description, noindex = false, structuredData } = Astro.props;
-const url = new URL('/', Astro.site).href;
+const url = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL('/og-image.png', Astro.site).href;
 ---
 
@@ -17,7 +17,10 @@ const image = new URL('/og-image.png', Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14212a" media="(prefers-color-scheme: dark)" />
+    <script is:inline src="/theme.js"></script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="profile" />

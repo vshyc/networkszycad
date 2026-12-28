@@ -1,0 +1,16 @@
+---
+import { cv } from '../data/cv.js';
+
+const { contact } = cv;
+---
+
+<footer id="contact">
+  <div class="page">
+    <h2>{contact.invitation}</h2>
+    <p class="links">
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      <a href={contact.linkedin}>LinkedIn</a>
+      <a href={contact.github}>GitHub</a>
+    </p>
+  </div>
+</footer>

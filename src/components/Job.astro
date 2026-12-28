@@ -18,6 +18,8 @@ const { job, last = false } = Astro.props;
         ))}</ul>
       </div>
     ))}
+    {job.points && <ul>{job.points.map((point) => <li>{point}</li>)}</ul>}
+    {job.link && <p class="text"><a href={job.link.url}>{job.link.label}</a></p>}
     {job.steps && (
       <ul class="steps">
         {job.steps.map((step) => (

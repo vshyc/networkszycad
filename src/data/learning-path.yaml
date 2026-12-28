@@ -1,0 +1,69 @@
+title: Learning path for test automation
+intro: >-
+  How to go from Junior to Senior test automation engineer. I moved into testing
+  from another trade myself, and I now teach career-changers.
+closing: Keep learning, practice often and get hands-on experience. Good luck!
+
+parts:
+  - id: test-automation
+    title: Test automation
+    steps:
+      - company: Java
+        summary: Start with a solid foundation in Java concepts and syntax.
+        points:
+          - "Read Head First Java by Kathy Sierra and Bert Bates, or Java: A Beginner's Guide by Herbert Schildt"
+          - Practice with coding exercises on HackerRank and LeetCode
+      - company: JUnit
+        summary: A widely used testing framework for Java, with annotations and assertions for writing and running tests.
+        points:
+          - Practice by writing unit tests for your own Java classes and methods
+        link: { label: Read the JUnit user guide, url: "https://docs.junit.org/current/overview.html" }
+      - company: REST Assured
+        summary: A Java library for testing REST APIs. It gives you a simple way to send requests and check responses.
+        points:
+          - Practice by writing tests for different public APIs
+        link: { label: Read the REST Assured documentation, url: "https://github.com/rest-assured/rest-assured/wiki" }
+      - company: Selenium
+        summary: Automates web browsers, so your tests can use a page the way a person does and check what happens.
+        points:
+          - Practice by automating tests for different web applications
+        link: { label: Read the Selenium documentation, url: "https://www.selenium.dev/documentation/" }
+      - company: From mid-level to Senior
+        summary: Once you know the tools, learn to design a test framework that others can work with.
+        points:
+          - Design patterns such as Page Object Model and Screenplay
+          - Running automated tests in CI/CD pipelines
+          - API testing in depth, including authentication, response validation and performance
+          - Dynamic elements, iframes and headless browsers in Selenium
+          - Working with Cucumber, TestNG and Jenkins
+
+  - id: devops
+    title: DevOps
+    steps:
+      - company: The basics
+        summary: DevOps brings development and operations together, so teams can deliver software more smoothly.
+        points:
+          - Read The Phoenix Project by Gene Kim, Kevin Behr and George Spafford
+          - Go to meetups and conferences to learn from others
+      - company: Git
+        points:
+          - Learn branching, merging and resolving conflicts
+          - Use Git in your own projects or contribute to open source
+      - company: CI/CD
+        points:
+          - Get to know tools such as Jenkins and GitLab CI/CD
+          - Build a simple pipeline that compiles, tests and deploys an application
+          - Move on to containers and orchestration
+      - company: Infrastructure as code
+        points:
+          - Learn the basics of provisioning and configuration management
+          - Practice with Terraform or AWS CloudFormation
+      - company: Monitoring
+        points:
+          - Explore Prometheus, Grafana and the ELK Stack
+          - Set up dashboards and alerts for your own applications
+          - Learn about canary deployments, feature flags and A/B testing
+      - company: Security
+        points:
+          - Learn about common vulnerabilities and secure coding
+          - Try SonarQube and OWASP ZAP

@@ -1,14 +1,21 @@
 :root {
-  --paper: #ffffff;
-  --ink: #16242e;
-  --muted: #465761;
-  --line: #c9d4db;
+  /* light-dark() picks the first color in light mode, the second in dark mode */
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #14212a);
+  --ink: light-dark(#16242e, #e9eff3);
+  --muted: light-dark(#465761, #a9b9c3);
+  --line: light-dark(#c9d4db, #3a4c58);
+  --footer: light-dark(#16242e, #0c161d);
   /* Cable colors: brown = electrician, blue = testing, green and yellow = teaching */
-  --brown: #7a4420;
-  --blue: #1b62a5;
-  --green: #2e8b3d;
+  --brown: light-dark(#7a4420, #b87a4e);
+  --blue: light-dark(#1b62a5, #64ace9);
+  --green: light-dark(#2e8b3d, #46a557);
   --yellow: #f2c818;
 }
+
+/* Set by public/theme.js when the visitor uses the switch */
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: content-box; }
 
@@ -27,7 +34,7 @@ h2 { font-size: 40px; line-height: 1.1; }
 
 a { color: var(--blue); text-underline-offset: 4px; }
 a:hover { color: var(--ink); }
-a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 footer a:focus-visible { outline-color: var(--yellow); }
 
 .page { max-width: 1120px; margin: 0 auto; padding-inline: 80px; }
@@ -36,10 +43,24 @@ footer a:focus-visible { outline-color: var(--yellow); }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 12px; padding: 10px 16px; background: var(--paper); z-index: 1; }
 
-.top { display: flex; flex-wrap: wrap; justify-content: space-between; padding-top: 20px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; padding-top: 20px; }
 .top a { color: var(--ink); text-decoration: none; line-height: 44px; }
 .top a:hover { text-decoration: underline; }
-.brand { font-size: 20px; font-weight: 600; }
+.brand { margin-right: auto; font-size: 20px; font-weight: 600; }
+.theme {
+  width: 44px;
+  height: 44px;
+  margin-right: -11px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.theme:hover { color: var(--blue); }
+.theme svg { display: block; margin: auto; }
+.theme .moon, :root[data-theme='dark'] .theme .sun { display: block; }
+.theme .sun, :root[data-theme='dark'] .theme .moon { display: none; }
 nav { display: flex; flex-wrap: wrap; column-gap: 24px; }
 
 .hero { display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: flex-end; padding-top: 56px; }
@@ -76,19 +97,30 @@ dt, .certificates strong { font-size: 19px; }
 .certificates span { color: var(--muted); }
 .more { margin-top: 22px; }
 .prose p + p { margin-top: 14px; }
+summary { width: fit-content; margin-top: 14px; color: var(--blue); line-height: 44px; cursor: pointer; }
+.races { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.races strong, .races span { display: block; }
+.races span { color: var(--muted); }
+.photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.photos img { display: block; width: 100%; height: auto; border-radius: 4px; }
 
-footer { background: var(--ink); color: var(--paper); }
+.guide { padding-top: 56px; padding-bottom: 104px; }
+.guide h1 { font-size: 56px; }
+.guide h2 { margin: 80px 0 40px; }
+.guide .closing { margin-top: 72px; max-width: 640px; }
+
+footer { background: var(--footer); color: #ffffff; }
 footer .page { padding-block: 72px; }
 footer h2 { max-width: 720px; line-height: 1.15; }
 footer .links { display: flex; flex-wrap: wrap; gap: 8px 36px; margin-top: 28px; font-size: 20px; }
-footer a, footer a:hover { color: var(--paper); line-height: 44px; }
+footer a, footer a:hover { color: #ffffff; line-height: 44px; }
 
 .missing { padding-block: 120px; }
 
 @media screen and (max-width: 860px) {
   .page { padding-inline: 24px; }
-  h1 { font-size: 42px; }
-  nav { column-gap: 16px; }
+  h1, .guide h1 { font-size: 42px; }
+  nav { order: 1; width: 100%; column-gap: 16px; }
   .actions { gap: 10px; }
   .button { padding-inline: 18px; }
   .portrait { max-width: 200px; }
@@ -96,6 +128,7 @@ footer a, footer a:hover { color: var(--paper); line-height: 44px; }
 }
 
 @media print {
+  :root { color-scheme: light !important; }
   @page { size: A4; margin: 15mm 16mm; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   body { font-size: 11pt; line-height: 1.4; }

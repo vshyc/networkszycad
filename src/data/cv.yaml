@@ -108,3 +108,17 @@ diagram:
     - { label: Lead engineer, at: 2024.92, date: December 2024, year: 2024 }
   teaching:
     - { label: Java trainer, at: 2020.58, year: 2020 }
+
+# Shown in "Off the clock", newest first
+races:
+  - {"name": "Szybka strzała północy", "date": "15 June 2024", "distance": "3 km", "time": "14:37"}
+  - {"name": "Biegowe Grand Prix Dzielnic Gdańska 2024 - Etap II: Zaspa", "date": "8 June 2024", "distance": "5 km", "time": "24:33"}
+  - {"name": "Skywayrun", "date": "19 May 2024", "distance": "5 km", "time": "25:06"}
+  - {"name": "10. Garmin Półmaraton Gdańsk", "date": "24 September 2023", "distance": "21 km", "time": "02:02:52"}
+  - {"name": "61. Bieg Westerplatte", "date": "17 September 2023", "distance": "10 km", "time": "52:27"}
+  - {"name": "Biegowe Grand Prix Dzielnic Gdańska 2023 - Etap IV: Piecki-Migowo/Jasień", "date": "16 September 2023", "distance": "5 km", "time": "25:53"}
+  - {"name": "Biegowe Grand Prix Dzielnic Gdańska 2023 - Etap III: Orunia Górna", "date": "2 September 2023", "distance": "5 km", "time": "27:01"}
+  - {"name": "Nocny Bieg i Marsz Świętojański", "date": "23 June 2023", "distance": "10 km", "time": "55:11"}
+  - {"name": "Gdańsk Tętni Dobrem", "date": "10 June 2023", "distance": "9 km", "time": "49:34"}
+  - {"name": "SKYWAYRUN Gdańsk Airport – Nocny Bieg po Lotnisku", "date": "21 May 2023", "distance": "5 km", "time": "25:49"}
+  - {"name": "Cross Duathlon", "date": "15 April 2023", "distance": "29 km", "time": "02:07:04"}

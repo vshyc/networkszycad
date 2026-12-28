@@ -1,9 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import CareerDiagram from '../components/CareerDiagram.astro';
 import Job from '../components/Job.astro';
 import { cv } from '../data/cv.js';
+import running from '../assets/running.jpg';
+import cockpit from '../assets/cockpit.jpg';
 
 const { contact } = cv;
 
@@ -28,15 +32,7 @@ const structuredData = {
 
 <Base title={`${cv.name}, ${cv.role}`} description={cv.description} structuredData={structuredData}>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="page top">
-    <a class="brand" href="/">{cv.name}</a>
-    <nav aria-label="Main">
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#certificates">Certificates</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <Header />
 
   <main id="main" class="page">
     <section class="hero">
@@ -73,14 +69,19 @@ const structuredData = {
 
     <section id="skills" class="split">
       <h2>Skills</h2>
-      <dl>
-        {cv.skills.map(({ group, items }) => (
-          <div>
-            <dt>{group}</dt>
-            <dd>{items.join(', ')}</dd>
-          </div>
-        ))}
-      </dl>
+      <div>
+        <dl>
+          {cv.skills.map(({ group, items }) => (
+            <div>
+              <dt>{group}</dt>
+              <dd>{items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="more">
+          New to these tools? <a href="/learning-path/">See my learning path for test automation</a>.
+        </p>
+      </div>
     </section>
 
     <section id="certificates" class="split">
@@ -108,18 +109,24 @@ const structuredData = {
           <a href={`${contact.github}/networkszycad`}>See the code on GitHub</a>.
         </p>
         <p>I also run races from 3 km to the half marathon, and enjoy orienteering.</p>
+        <details>
+          <summary>See my race results</summary>
+          <ul class="races">
+            {cv.races.map((race) => (
+              <li>
+                <strong lang="pl">{race.name}</strong>
+                <span>{race.distance} in {race.time}, {race.date}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+        <div class="photos">
+          <Image src={running} alt={`${cv.name} running in a race, wearing number 145`} />
+          <Image src={cockpit} alt={`${cv.name} wearing a headset in the cockpit of a small plane`} />
+        </div>
       </div>
     </section>
   </main>
 
-  <footer id="contact">
-    <div class="page">
-      <h2>{contact.invitation}</h2>
-      <p class="links">
-        <a href={`mailto:${contact.email}`}>{contact.email}</a>
-        <a href={contact.linkedin}>LinkedIn</a>
-        <a href={contact.github}>GitHub</a>
-      </p>
-    </div>
-  </footer>
+  <Footer />
 </Base>

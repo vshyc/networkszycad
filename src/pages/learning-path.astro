@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Job from '../components/Job.astro';
+import { cv } from '../data/cv.js';
+import { guide } from '../data/guide.js';
+---
+
+<Base title={`${guide.title}, by ${cv.name}`} description={guide.intro}>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header home="/" />
+  <main id="main" class="page guide">
+    <h1>{guide.title}</h1>
+    <p class="intro">{guide.intro}</p>
+    {guide.parts.map((part) => (
+      <section id={part.id}>
+        <h2>{part.title}</h2>
+        {part.steps.map((step, i) => (
+          <Job job={{ wire: 'testing', period: `Step ${i + 1}`, ...step }} last={i === part.steps.length - 1} />
+        ))}
+      </section>
+    ))}
+    <p class="intro closing">{guide.closing}</p>
+  </main>
+  <Footer />
+</Base>

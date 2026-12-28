@@ -20,6 +20,7 @@ test('loads without errors or failed requests', async ({ page }) => {
   page.on('console', (message) => message.type() === 'error' && problems.push(message.text()));
   page.on('response', (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
   await page.goto('/', { waitUntil: 'networkidle' });
+  await page.goto('/learning-path/', { waitUntil: 'networkidle' });
   expect(problems).toEqual([]);
 });
 
@@ -53,10 +54,10 @@ test('email link uses the public address', async ({ page }) => {
   );
 });
 
-for (const width of [320, 390, 768, 1280]) {
-  test(`does not scroll sideways at ${width}px`, async ({ page }) => {
+for (const [path, width] of ['/', '/learning-path/'].flatMap((p) => [320, 390, 768, 1280].map((w) => [p, w]))) {
+  test(`${path} does not scroll sideways at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto('/');
+    await page.goto(path);
     const extra = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
@@ -64,10 +65,27 @@ for (const width of [320, 390, 768, 1280]) {
   });
 }
 
-for (const path of ['/', '/404.html']) {
-  test(`${path} has no accessibility violations`, async ({ page }) => {
-    await page.goto(path);
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    expect(violations).toEqual([]);
-  });
+for (const path of ['/', '/learning-path/', '/404.html']) {
+  for (const colorScheme of ['light', 'dark']) {
+    test(`${path} has no accessibility violations in ${colorScheme} mode`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.goto(path);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations).toEqual([]);
+    });
+  }
 }
+
+test('follows the device theme and remembers the switch', async ({ page }) => {
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  const dark = await background();
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  expect(await background()).toBe('rgb(255, 255, 255)');
+  expect(dark).not.toBe('rgb(255, 255, 255)');
+
+  await page.goto('/learning-path/');
+  expect(await background()).toBe('rgb(255, 255, 255)');
+  await expect(page.getByRole('button', { name: 'Switch to dark mode' })).toBeVisible();
+});

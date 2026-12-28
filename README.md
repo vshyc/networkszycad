@@ -11,6 +11,8 @@ All text lives in `src/data/cv.yaml`. The page, the PDF and the search metadata 
 2. Run `npm run pdf` to refresh `public/darek-szyca-cv.pdf`.
 3. Run `npm test`.
 
+The learning path at `/learning-path/` comes from `src/data/learning-path.yaml`.
+
 To show a portrait next to the headline, save it as `src/assets/portrait.jpg`
 (`.png` and `.webp` also work).
 
