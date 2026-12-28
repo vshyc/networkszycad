@@ -16,7 +16,7 @@ export const TIMELINE_ITEMS = [
     inverted: true,
   },
   {
-    year: 'September 2019',
+    year: 'August 2019',
     title: 'Not Junior!',
     description:
       'After half a year of work I was recognized as a valuable team member and after proper assessment in company I was promoted to regular Test Automation Engineer',
@@ -54,5 +54,13 @@ export const TIMELINE_ITEMS = [
       'After getting new skills I have decided to start new role in "old" company to lead testers on big part of application',
     image: 'img/about/epam.jpeg',
     inverted: false,
+  },
+  {
+    year: 'December 2024',
+    title: 'Lead',
+    description:
+      'I became a Lead Software Test Automation Engineer at EPAM, leading a team with five developers and supporting people\'s careers as a Resource Manager.',
+    image: 'img/about/epam.jpeg',
+    inverted: true,
   },
 ];

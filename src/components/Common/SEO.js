@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 
 const SITE_NAME = 'Dariusz Szyca';
 const DEFAULT_DESCRIPTION =
-  'Dariusz Szyca - Senior Test Automation Engineer specializing in Java, Selenium, and DevOps. View my portfolio, skills, and professional journey.';
-const SITE_URL = 'https://dariuszszyca.com'; // Update with actual domain
+  'Dariusz Szyca - Lead Test Automation Engineer specializing in Java, test architecture, and CI/CD. View my portfolio, skills, and professional journey.';
+const SITE_URL = 'https://home.szycad.com.pl';
 const DEFAULT_IMAGE = '/img/og-image.jpg';
 
 const SEO = ({
@@ -25,7 +25,7 @@ const SEO = ({
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Dariusz Szyca',
-    jobTitle: 'Senior Test Automation Engineer',
+    jobTitle: 'Lead Test Automation Engineer',
     url: SITE_URL,
     sameAs: [
       'https://www.linkedin.com/in/darek-szyca-903b21138/',

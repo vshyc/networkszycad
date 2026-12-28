@@ -42,7 +42,7 @@ const Timeline = memo(() => {
           {TIMELINE_ITEMS.map((item, index) => (
             <TimelineItem key={index} {...item} />
           ))}
-          <li className="timeline-inverted">
+          <li>
             <div className="timeline-image">
               <h4>
                 Be Part

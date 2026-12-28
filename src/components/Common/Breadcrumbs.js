@@ -5,16 +5,11 @@ const routeLabels = {
   about: 'About',
   portfolio: 'Portfolio',
   contact: 'Contact',
-  services: 'Services',
-  login: 'Login',
-  registration: 'Registration',
   running: 'Running',
   CV: 'Resume',
   TA: 'Test Automation',
   devops: 'DevOps',
   java: 'Java',
-  myFamily: 'Family',
-  orienteering: 'Orienteering',
 };
 
 const Breadcrumbs = () => {

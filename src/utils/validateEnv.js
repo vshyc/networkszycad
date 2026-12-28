@@ -1,10 +1,6 @@
 const REQUIRED_ENV_VARS = [];
 
-const OPTIONAL_ENV_VARS = [
-  'REACT_APP_EMAILJS_SERVICE_ID',
-  'REACT_APP_EMAILJS_TEMPLATE_ID',
-  'REACT_APP_EMAILJS_USER_ID',
-];
+const OPTIONAL_ENV_VARS = [];
 
 export const validateEnv = () => {
   const missing = [];

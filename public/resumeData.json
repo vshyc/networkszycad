@@ -1,185 +1,186 @@
 {
-  "main": {
-    "name": "Tim Baker",
-    "occupation": "(Your Occupation Here)",
-    "description": "Here will be your description. Use this to describe what you do or whatever you feel best describes yourself to a potential employer",
-    "image": "profilepic.jpg",
-    "bio": "Use this bio section as your way of describing yourself and saying what you do, what technologies you like to use or feel most comfortable with, describing your personality, or whatever else you feel like throwing in.",
-    "contactmessage": "Here is where you should write your message to readers to have them get in contact with you.",
-    "email": "youremailhere@gmail.com",
-    "phone": "555-555-5555",
-    "address": {
-      "street": "(Your Street)",
-      "city": "(Your City)",
-      "state": "(Your State)",
-      "zip": "(Your Zip/Postal Code)"
-    },
-    "website": "http://www.timbakerdev.com",
-    "resumedownload": "http://timbakerdev.com",
-    "social": [
-      {
-        "name": "facebook",
-        "url": "http://facebook.com/tim.baker.906",
-        "className": "fa fa-facebook"
-      },
-      {
-        "name": "twitter",
-        "url": "http://twitter.com",
-        "className": "fa fa-twitter"
-      },
-      {
-        "name": "linkedin",
-        "url": "https://www.linkedin.com/in/tim-baker-8420009a/",
-        "className": "fa fa-linkedin"
-      },
-      {
-        "name": "instagram",
-        "url": "http://instagram.com/tbaker_x",
-        "className": "fa fa-instagram"
-      },
-      {
-        "name": "github",
-        "url": "http://github.com/tbakerx",
-        "className": "fa fa-github"
-      }
-    ]
-  },
   "resume": {
-    "skillmessage": "Some of the most Used Languages and Frameworks used by me for Test Automatization",
-    "education": [
-      {
-        "school": "“Software Tester” Course with ISTQB\nCertificate.",
-        "degree": "ISTQB Certificate Foundation",
-        "graduated": "August 2018",
-        "description": "Learned about and perform system, acceptance, regression, load and\nfunctional/performance testing on applications using both automated and manual\ntesting methods. Validate, verify, communicate, and resolve software issues through\ncareful, thoroughly documented testing to maximize return"
-      },
-      {
-        "school": "III High School in Sopot Class with Mathematics\nand Informatics profile",
-        "degree": "",
-        "graduated": "May 2004",
-        "description": ""
-      }
-    ],
+    "summary": "I build test automation that teams actually trust, and I help people grow into engineers who can build it themselves.",
     "work": [
       {
         "company": "EPAM Systems",
-        "title": "Senior Software Test Automation Engineer ",
-        "years": "March 2023 - Present",
-        "description": "#Project for Client – big website for sports betting\n• Defining Test strategy\n• Development of automation test frameworks (Technologies: Java,\nSelenium Web Driver, Junit, Cucumber, JavaScript, CodeceptJS, Pupeteer,\nAllure, AssertJ, RestAssured, BrowserStack, Jenkins, Maven, Git,\nKubernetes, Docker)\n• Created client for JS based test Automation frameworks for reporting test\nexecution in ReqTest\n• Monitoring and scaling the services according to traffic\n• Working closely with Client\n• Ensuring the timely delivery of different testing milestones\n• Mentoring for new employees, task planning for trainees\n• Web and Mobile application functional testing\n• Creating documentation\n• Participating in process of identifying and choosing test reporting tool\n• Preparing bug reports\n #EPAM inside projects:\n• Participating in technical interviews with candidates and being expert in\nassessment committee\n• Technical Mentor for mentees\n• Lecturer in QA Academy program for new Test Automation Engineers"
-      },
-      {
-        "company": "Amazon Development Center",
-        "title": "Quality Assurance Engineer ",
-        "years": "June 2022 - March 2023",
-        "description": "Inside project for Alexa.\n• Defining Test strategy\n• Development of automation test frameworks (Technologies: Java, Junit, Cucumber,\nAllure, AssertJ, RestAssured,Git)\n• Monitoring and scaling the services according to traffic\n• Ensuring the timely delivery of different testing milestones\n• TTS application functional testing\n• Creating documentation\n• Preparing bug reports\n"
+        "title": "Lead Software Test Automation Engineer, Resource Manager, Team Lead",
+        "years": "December 2024 - Present",
+        "highlights": [
+          "Lead a team with five developers, as both Team Lead and the team's only QA engineer",
+          "Cut test execution time by 20%",
+          "Improved test coverage by 25%",
+          "Work closely with stakeholders",
+          "Design test automation frameworks and set the quality strategy",
+          "Support people's careers as a Resource Manager: hiring, onboarding, feedback and development plans"
+        ]
       },
       {
         "company": "EPAM Systems",
-        "title": "Senior Software Test Automation Engineer ",
-        "years": "June 2021 - June 2022",
-        "description": "#Project for Client – big website for sports betting\n• Defining Test strategy\n• Development of automation test frameworks (Technologies: Java,\nSelenium Web Driver, Junit, Cucumber, JavaScript, CodeceptJS, Pupeteer,\nAllure, AssertJ, RestAssured, BrowserStack, Jenkins, Maven, Git,\nKubernetes, Docker)\n• Created client for JS based test Automation frameworks for reporting test\nexecution in ReqTest\n• Monitoring and scaling the services according to traffic\n• Working closely with Client\n• Ensuring the timely delivery of different testing milestones\n• Mentoring for new employees, task planning for trainees\n• Web and Mobile application functional testing\n• Creating documentation\n• Participating in process of identifying and choosing test reporting tool\n• Preparing bug reports\n #EPAM inside projects:\n• Participating in technical interviews with candidates and being expert in\nassessment committee\n• Technical Mentor for mentees\n• Lecturer in QA Academy program for new Test Automation Engineers"
+        "title": "Senior Software Test Automation Engineer, Resource Manager, Team Lead",
+        "years": "March 2023 - December 2024",
+        "highlights": [
+          "Defined the test strategy for a large client website",
+          "Developed test automation frameworks with Java, Selenium WebDriver, JUnit, Cucumber, JavaScript, CodeceptJS, Puppeteer, Allure, AssertJ, REST Assured, BrowserStack, Jenkins, Maven, Git, Kubernetes and Docker",
+          "Created a client that reports results from JavaScript test frameworks to ReqTest",
+          "Monitored and scaled services according to traffic",
+          "Worked closely with the client and kept testing milestones on time",
+          "Tested web and mobile applications, prepared bug reports and documentation",
+          "Helped evaluate and choose the test reporting tool",
+          "Mentored new employees and planned tasks for trainees",
+          "Took part in technical interviews and served as an expert on the assessment committee",
+          "Lectured in the QA Academy program for new test automation engineers"
+        ]
+      },
+      {
+        "company": "Amazon Development Center",
+        "title": "Quality Assurance Engineer",
+        "years": "June 2022 - February 2023",
+        "highlights": [
+          "Defined the test strategy for an internal Alexa project",
+          "Developed test automation frameworks with Java, JUnit, Cucumber, Allure, AssertJ, REST Assured and Git",
+          "Tested text-to-speech (TTS) applications",
+          "Monitored and scaled services according to traffic",
+          "Kept testing milestones on time, prepared bug reports and documentation"
+        ]
+      },
+      {
+        "company": "EPAM Systems",
+        "title": "Senior Software Test Automation Engineer, Resource Manager",
+        "years": "February 2022 - June 2022",
+        "highlights": []
+      },
+      {
+        "company": "EPAM Systems",
+        "title": "Senior Software Test Automation Engineer",
+        "years": "June 2021 - February 2022",
+        "highlights": [
+          "Defined the test strategy for a large client website",
+          "Developed test automation frameworks with Java, Selenium WebDriver, JUnit, Cucumber, JavaScript, CodeceptJS, Puppeteer, Allure, AssertJ, REST Assured, BrowserStack, Jenkins, Maven, Git, Kubernetes and Docker",
+          "Created a client that reports results from JavaScript test frameworks to ReqTest",
+          "Monitored and scaled services according to traffic",
+          "Worked closely with the client and kept testing milestones on time",
+          "Tested web and mobile applications, prepared bug reports and documentation",
+          "Helped evaluate and choose the test reporting tool",
+          "Mentored new employees and planned tasks for trainees",
+          "Took part in technical interviews and served as an expert on the assessment committee",
+          "Lectured in the QA Academy program for new test automation engineers"
+        ]
       },
       {
         "company": "Software Development Academy",
-        "title": "Lecturer",
+        "title": "Java Trainer",
         "years": "August 2020 - Present",
-        "description": "Giving lectures about manual and automation tests approaches, Test Management,\nBasics of programming in Java, Automation testing (BDD, TDD, Design Patterns,\nAutomation test best practices), Test frameworks (Selenium Web Driver, BDD with\nCucumber)"
+        "highlights": [
+          "Train career-changers in Java, manual and automated testing, and test management",
+          "Teach BDD, TDD, design patterns and automation best practices",
+          "Teach Selenium WebDriver and BDD with Cucumber"
+        ]
       },
       {
         "company": "EPAM Systems",
         "title": "Software Test Automation Engineer",
-        "years": "October 2019 - June 2020",
-        "description": ""
+        "years": "August 2019 - June 2021",
+        "highlights": []
       },
       {
         "company": "EPAM Systems",
         "title": "Junior Software Test Automation Engineer",
-        "years": "March 2029 - October 2019",
-        "description": ""
+        "years": "March 2019 - August 2019",
+        "highlights": []
+      },
+      {
+        "company": "HTC-SYSTEM",
+        "title": "Electrician",
+        "years": "February 2018 - March 2019",
+        "highlights": []
+      },
+      {
+        "company": "Tpteltech",
+        "title": "Installer",
+        "years": "January 2015 - November 2016",
+        "highlights": []
       }
     ],
     "skills": [
       {
-        "name": "Java",
-        "level": "85%"
+        "group": "Languages",
+        "items": [
+          "Java",
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ]
       },
       {
-        "name": "JavaScript",
-        "level": "55%"
+        "group": "Test automation",
+        "items": [
+          "Selenium WebDriver",
+          "Playwright",
+          "REST Assured",
+          "JUnit",
+          "Cucumber",
+          "CodeceptJS",
+          "Puppeteer",
+          "Allure",
+          "AssertJ",
+          "BrowserStack",
+          "Postman"
+        ]
       },
       {
-        "name": "Selenium Web Driver",
-        "level": "85%"
+        "group": "CI/CD, cloud and tools",
+        "items": [
+          "Jenkins",
+          "Maven",
+          "Git",
+          "Docker",
+          "Kubernetes",
+          "AWS",
+          "MariaDB",
+          "React"
+        ]
       },
       {
-        "name": "RestAssured",
-        "level": "75%"
-      },
-      {
-        "name": "ReactJs",
-        "level": "50%"
-      },
-      {
-        "name": "CSS",
-        "level": "75%"
-      },
-      {
-        "name": "HTML5",
-        "level": "80%"
-      },
-      {
-        "name": "Git",
-        "level": "85%"
-      },
-      {
-        "name": "MariaDB",
-        "level": "70%"
+        "group": "Leadership",
+        "items": [
+          "Team leadership",
+          "Mentoring",
+          "Hiring and onboarding",
+          "Technical training"
+        ]
       }
-    ]
-  },
-  "portfolio": {
-    "projects": [
+    ],
+    "certificates": [
       {
-        "title": "Canadian Wanderlust",
-        "category": "My Travel Blog for my post-university travels",
-        "image": "canadian-wanderlust.jpg",
-        "url": "https://www.canadianwanderlust.com"
+        "name": "Claude Certified Associate - Foundations",
+        "issuer": "Anthropic",
+        "date": "November 2026"
       },
       {
-        "title": "Fury Fighting Gear",
-        "category": "(offline now) A fighting gear company I started",
-        "image": "fury-fighting-gear.jpg",
-        "url": "http://www.timbakerdev.com"
+        "name": "Certified Partner Specialist Gemini Enterprise Agent Development",
+        "issuer": "Google",
+        "date": "November 2026"
       },
       {
-        "title": "Original Thai Food",
-        "category": "Website I built for a restaurant I like in Thailand",
-        "image": "original-thai-food.jpg",
-        "url": "http://www.timbakerdev.com/originalthaifood.github.io"
+        "name": "Microsoft Certified: Azure AI Fundamentals",
+        "issuer": "Microsoft",
+        "date": "September 2026"
       },
       {
-        "title": "Resume Website",
-        "category": "A React based resume website template",
-        "image": "resume-website.jpg",
-        "url": "http://www.timbakerdev.com"
-      },
-      {
-        "title": "Smirkspace",
-        "category": "(MVP Only) A React and Meteor based chat University project.",
-        "image": "smirkspace.jpg",
-        "url": "http://www.smirkspace.com"
+        "name": "ISTQB Certified Tester, Foundation Level",
+        "issuer": "ISTQB",
+        "date": "August 2018"
       }
-    ]
-  },
-  "testimonials": {
-    "testimonials": [
+    ],
+    "education": [
       {
-        "text": "Here you should write some nice things that someone has said about you. No lies though, employers can tell when you are lying.",
-        "user": "Kareem Abdul Jabbar"
+        "school": "Software Tester course with ISTQB certificate",
+        "graduated": "August 2018"
       },
       {
-        "text": "That Tim Baker must be one of the most brilliant developers I've ever met! It is amazing that nobody has hired him yet. Hey you, you should hire this guy, he may be fresh out of University and have zero on the job experience but I am confident that he will be one of your best developers in no time!",
-        "user": "Steve Wozniak... impersonator"
+        "school": "III High School in Sopot, Mathematics and Informatics profile",
+        "graduated": "May 2004"
       }
     ]
   },

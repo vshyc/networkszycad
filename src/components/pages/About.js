@@ -8,12 +8,12 @@ const About = () => {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
     name: 'About Dariusz Szyca',
-    description: 'Learn about Dariusz Szyca\'s journey from Junior to Senior Test Automation Engineer',
+    description: 'Learn about Dariusz Szyca\'s journey from electrician to Lead Test Automation Engineer',
     mainEntity: {
       '@type': 'Person',
       name: 'Dariusz Szyca',
-      jobTitle: 'Senior Test Automation Engineer',
-      description: 'Started as a Junior Software Test Automation Engineer in 2019, now a Senior leading test automation teams.',
+      jobTitle: 'Lead Test Automation Engineer',
+      description: 'Started as a Junior Software Test Automation Engineer in 2019, now a Lead and Team Lead.',
     },
   };
 
@@ -21,12 +21,12 @@ const About = () => {
     <div>
       <SEO
         title="About Me"
-        description="Learn about Dariusz Szyca's journey from Junior to Senior Test Automation Engineer. ISTQB certified professional with experience at EPAM Systems and Amazon."
+        description="Learn about Dariusz Szyca's journey from electrician to Lead Test Automation Engineer. ISTQB certified professional with experience at EPAM Systems and Amazon."
         url="/about"
         keywords="About Dariusz Szyca, Test Automation Journey, ISTQB, EPAM Systems, Amazon, Software Tester Career"
         structuredData={structuredData}
       />
-      <Header title="About Us!" subtitle="IT'S ME!" img={img} />
+      <Header title="About me" subtitle="My journey" img={img} />
       <section className="page-section" id="about">
         <div className="container">
           <div className="row">

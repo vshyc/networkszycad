@@ -1,10 +1,10 @@
 // Site Configuration
 export const SITE_CONFIG = {
   name: 'Dariusz Szyca',
-  title: 'Senior Test Automation Engineer',
-  url: 'https://dariuszszyca.com',
-  email: 'contact@dariuszszyca.com',
-  description: 'Senior Test Automation Engineer specializing in Java, Selenium, DevOps, and CI/CD.',
+  title: 'Lead Test Automation Engineer',
+  url: 'https://home.szycad.com.pl',
+  email: 'vshycsa@gmail.com',
+  description: 'Lead Test Automation Engineer specializing in Java, test architecture, and CI/CD.',
 };
 
 // Social Links
@@ -28,25 +28,11 @@ export const ROUTE_LABELS = {
   about: 'About',
   portfolio: 'Portfolio',
   contact: 'Contact',
-  services: 'Services',
-  login: 'Login',
-  registration: 'Registration',
   running: 'Running',
   CV: 'Resume',
   TA: 'Test Automation',
   devops: 'DevOps',
   java: 'Java',
-  myFamily: 'Family',
-  orienteering: 'Orienteering',
-};
-
-// Form Validation
-export const VALIDATION = {
-  name: { min: 3, max: 50 },
-  email: { max: 100 },
-  phone: { min: 9, max: 15 },
-  message: { min: 10, max: 500 },
-  password: { min: 8, max: 128 },
 };
 
 // Theme Colors

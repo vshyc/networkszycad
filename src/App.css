@@ -649,6 +649,11 @@ section#contact .form-group textarea.contact-input {
   --border-color: #495057;
 }
 
+[data-theme="dark"] body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
 [data-theme="dark"] .bg-light {
   background-color: var(--bg-secondary) !important;
 }
@@ -681,8 +686,37 @@ section#contact .form-group textarea.contact-input {
   color: var(--text-primary);
 }
 
+/* Resume */
+.resume h1 {
+  margin-bottom: 1.5rem;
+}
+
+.resume h2 {
+  margin: 3rem 0 1.5rem;
+}
+
+.resume-job {
+  margin-bottom: 2rem;
+}
+
+.resume-job h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Readable text links on light backgrounds */
+.main-content .page-section p a {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
+  header.masthead .intro-text .intro-heading {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
   .not-found-code {
     font-size: 100px;
   }

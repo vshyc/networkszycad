@@ -23,7 +23,7 @@ const Portfolio = () => {
     <>
       <SEO
         title="Portfolio"
-        description="Explore Dariusz Szyca's portfolio showcasing expertise in Java, Test Automation, DevOps, and personal interests including running and orienteering."
+        description="Explore Dariusz Szyca's portfolio showcasing expertise in Java, Test Automation, DevOps, and personal interests including running."
         url="/portfolio"
         keywords="Portfolio, Java Projects, Test Automation, DevOps, CV, Resume, Skills"
         structuredData={structuredData}

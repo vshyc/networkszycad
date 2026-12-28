@@ -13,15 +13,10 @@ const Home = lazy(() => import('./components/pages/Home'));
 const About = lazy(() => import('./components/pages/About'));
 const Portfolio = lazy(() => import('./components/pages/Common/Portfolio'));
 const Contact = lazy(() => import('./components/pages/Contact'));
-const Services = lazy(() => import('./components/pages/Common/Services'));
-const Login = lazy(() => import('./components/pages/Login'));
-const Registration = lazy(() => import('./components/pages/Registration'));
 const Running = lazy(() => import('./components/pages/Common/Running'));
 const Resume = lazy(() => import('./components/pages/Common/Resume'));
 const TA = lazy(() => import('./components/pages/Common/TA'));
 const DevOps = lazy(() => import('./components/pages/Common/DevOps'));
-const Orienteering = lazy(() => import('./components/pages/Common/Orienteering'));
-const Family = lazy(() => import('./components/pages/Common/Family'));
 const Java = lazy(() => import('./components/pages/Common/Java'));
 const NotFound = lazy(() => import('./components/pages/NotFound'));
 
@@ -93,16 +88,11 @@ const App = () => {
                 <Route path="/about" element={<About />} />
                 <Route path="/portfolio" element={<Portfolio />} />
                 <Route path="/contact" element={<Contact />} />
-                <Route path="/services" element={<Services />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/registration" element={<Registration />} />
                 <Route path="/running" element={<Running data={resumeData.run} />} />
                 <Route path="/CV" element={<Resume data={resumeData.resume} />} />
                 <Route path="/TA" element={<TA />} />
                 <Route path="/devops" element={<DevOps />} />
                 <Route path="/java" element={<Java />} />
-                <Route path="/myFamily" element={<Family />} />
-                <Route path="/orienteering" element={<Orienteering />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
